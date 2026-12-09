@@ -27,25 +27,34 @@ Identify IP address using ifconfig in Metasploitable2
 
 Use the above ip address to access the apache webserver of Metasploitable2 from kali/parrot linux. In Kali Linux use the ip address in a web browser.
 ##  OUTPUT
+<img width="1599" height="899" alt="image" src="https://github.com/user-attachments/assets/fb671806-707d-447f-a71b-010f3538b3dd" />
 
 
 Select Multidae from the menu listed as shown above. The page is displayed as below:
 ##  OUTPUT
 
+<img width="912" height="472" alt="image" src="https://github.com/user-attachments/assets/9a2da713-82e7-42d6-93f2-513a24046eda" />
 
 
 Click on the menu Login/Register and register for an account
 ##  OUTPUT
+
+<img width="1117" height="578" alt="image" src="https://github.com/user-attachments/assets/7b9dadea-de2e-4ede-99e3-cb355fb84475" />
+
+
+
 
 
 
 Click on the link “Please register here”
 ##  OUTPUT
 
+<img width="720" height="1280" alt="image" src="https://github.com/user-attachments/assets/27ef4b7c-9925-45a6-a899-42ac9807220c" />
 
 
 Click on “Create Account” to display the following page:
 ##  OUTPUT
+<img width="899" height="1599" alt="image" src="https://github.com/user-attachments/assets/b09586ba-0424-45ff-80a6-458117d7d59e" />
 
 
 The login structure we will use in our examples is straightforward. It contains two input fields (username and password), which are both vulnerable. The back-end content creates a query to approve the username and secret key given by the client. Here is an outline of the page rationale:
@@ -55,6 +64,7 @@ The login structure we will use in our examples is straightforward. It contains 
  For the username put “ganesh” or “anything” and for the password put (anything’ or ‘1’=’1) or (admin’ or ‘1’=’1) then try to log in, and you’ll be presented with an admin login page.
 ##  OUTPUT
 
+<img width="918" height="605" alt="image" src="https://github.com/user-attachments/assets/783e9a66-9b29-4821-a7c4-9dab266c2e53" />
 
 
 Click “Login”. The logged in page will show as below:
@@ -74,11 +84,13 @@ sudo nano /var/www/mutillidae/config.inc
 Type msfadmin when prompted for the root password. 
 Once nano opens config.inc file, look for the line $dbname = ‘metasploit’ as shown in Figure  below:
 ##  OUTPUT
+<img width="720" height="1280" alt="image" src="https://github.com/user-attachments/assets/f1963082-ca5c-4dc2-9414-8cfb9bb0cea9" />
 
 
 Replace ‘metasploit’ with ‘owasp10’ and make sure the lines end with semicolon ; as shown in Figure
 ##  OUTPUT
 
+<img width="816" height="552" alt="image" src="https://github.com/user-attachments/assets/38c55feb-7f3d-404f-b374-9535afc19c54" />
 
 
 
@@ -94,7 +106,6 @@ sudo /etc/init.d/apache2 reload
 
 # Reset Mutillidae database
 Refresh the page then clicking on the Reset DB menu option to reset the Mutillidae database [Figure ]. Click OK when prompted.
-##  OUTPUT
 
 
 
@@ -106,14 +117,15 @@ Alright. Now is time to test if we managed to fix the database issue. Go ahead a
  The Mutillidae database error no longer appears 
 #OUTPUT
 
+<img width="796" height="483" alt="image" src="https://github.com/user-attachments/assets/5c814690-13a3-4d59-a7f7-cb568ce9253a" />
 
 
 Now after logging out you will see the login page. In the login page give ganesh’ # (myusername). You can see the page now enters into the administrator page as before when giving the password.
-#OUTPUT
+
 
 
 Click the login button and you will see it enter into the administrator page.
-#OUTPUT
+
 
 
 
@@ -124,12 +136,14 @@ we will be using the “User Info” page from Mutillidae to perform a Union-Bas
 
 After logging out, Now choose the menu as shown below:
 ##  OUTPUT
+<img width="816" height="552" alt="image" src="https://github.com/user-attachments/assets/0a14a84f-6b4a-4e5b-8bd2-a355097f2954" />
 
 
 
 From this point, all our attack vectors will be performed in the URL section of the page using the Union-Based technique.There are two different ways to discover how many columns are selected by the original query. The first is to infuse an “ORDER BY” statement indicating a column number. Given the column number specified is higher than the number of columns in the “SELECT” statement, an error will be returned.
 ##  OUTPUT
 
+<img width="754" height="70" alt="image" src="https://github.com/user-attachments/assets/14df3009-fd10-4e25-81b7-6200f4a20772" />
 
 
 Since we do not know the number of columns, we start at 1. To find the exact amount of columns, the number is incremented until an error related to the “ORDER BY” clause is returned. In this example, we incremented it to 6 and received an error message, so it means that the number of columns is lower than 6.
@@ -137,6 +151,7 @@ Since we do not know the number of columns, we start at 1. To find the exact amo
 The browser url of this info page need to be modified with the url as below:
 ##  OUTPUT
 
+<img width="775" height="401" alt="image" src="https://github.com/user-attachments/assets/3e00f683-16ed-46fa-898f-e33ddcaf2985" />
 
 
 
@@ -144,6 +159,7 @@ After adding the order by 6 into the existing url , the following error statemen
 ##  OUTPUT
 
 
+<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/0f7979b5-cdca-4013-829b-a0f652d10d13" />
 
 
 When we ordered by 5, it worked and displayed some information. It means there are five columns that we can work with. Following screenshot shows that the url modified to have statement added with ordered by 5 replacing 6.
